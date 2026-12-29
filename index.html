@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tigre del Río | Dark-Kitchen de Lujo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060907',
+            jungle: '#0c1c14',
+            emeraldDeep: '#133122',
+            gold: '#d4af37',
+            ember: '#e85d04',
+            fire: '#f48c06',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }<!-- AI Waiter Modal -->
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060907;
+      color: #f3f4f6;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(19, 49, 34, 0.5) 0%, transparent 42%),
+        radial-gradient(circle at 88% 65%, rgba(232, 93, 4, 0.14) 0%, transparent 42%);
+      background-attachment: fixed;
+    }
+    .gold-border { border: 1px solid rgba(212, 175, 55, 0.28); }
+    .gold-glow:hover {
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.18);
+      border-color: rgba(212, 175, 55, 0.65);
+      transform: translateY(-3px);
+    }
+    .fire-gradient {
+      background: linear-gradient(135deg, #e85d04 0%, #f48c06 50%, #d4af37 100%);
+    }
+    .toast-enter {
+      animation: slideUp 0.28s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/90 border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex flex-col shrink-0">
+        <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-gold leading-tight">TIGRE DEL RÍO</span>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-emerald-300/75">Dark-Kitchen · Tacos de Cortes al Carbón</span>
+      </a>
+
+    
+
+     <div class="flex items-center gap-2 sm:gap-3 shrink-0 whitespace-nowrap">
+        <button id="open-api-modal" title="Configurar API Key de Gemini" class="px-3 py-2 rounded-full text-xs border border-gold/30 text-gold hover:bg-gold/10 transition">
+          🔑 API
+        </button>
+        <button id="open-waiter-btn" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-ember/60 text-amber-200 hover:bg-ember/20 transition">
+          ✨ Mesero IA
+        </button>
+        <button id="open-cart-btn" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full fire-gradient text-obsidian font-bold text-sm hover:brightness-110 transition">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Pedido</span>
+          <span id="cart-count" class="bg-obsidian text-gold text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative overflow-hidden py-14 sm:py-22 px-4 sm:px-6 lg:px-8 border-b border-gold/15">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+
+      <!-- Logo del Tigre gigante y centrado -->
+      <div class="flex justify-center mb-6">
+        <div class="w-32 h-32 rounded-full overflow-hidden gold-border bg-jungle shadow-2xl">
+          <img
+            id="brand-logo"
+            src="tigre-del-rio.webp"
+            alt="Logo Tigre del Río"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jungle/90 gold-border text-xs tracking-widest uppercase text-gold mb-6">
+        <span>🔥</span> Tacos de Cortes al Carbón · Dark-Kitchen
+      </div>
+
+      <h1 id="hero-slogan" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-gold to-ember drop-shadow-lg mb-5">
+        ¡ME MUERO DE HAMBRE!
+      </h1>
+
+      <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 font-light">
+        Tacos de cortes sellados al carbón, salsas de molcajete, aguas frescas de medio litro y postres del templo. Puedes regenerar cualquier imagen con Gemini Imagen 3 (🔑 API) o subir tus propias fotos con el botón 📷.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <a href="#tacos" class="px-8 py-3.5 rounded-full fire-gradient text-obsidian font-bold text-sm tracking-wide uppercase hover:brightness-110 transition shadow-lg">
+          Explorar Menú
+        </a>
+        <button id="gen-slogan-btn" class="px-6 py-3.5 rounded-full bg-jungle/90 gold-border text-gold font-semibold text-sm hover:bg-emeraldDeep transition">
+          ✨ Nuevo Slogan con IA
+        </button>
+        <button id="open-waiter-hero" class="sm:hidden px-6 py-3.5 rounded-full border border-ember/60 text-amber-200 font-semibold text-sm">
+          ✨ Mesero IA
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="max-w-md mx-auto relative">
+        <input
+          id="menu-search"
+          type="text"
+          placeholder="Buscar taco, agua, postre..."
+          class="w-full pl-11 pr-4 py-3 rounded-full bg-jungle/80 border border-gold/30 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-gold transition"
+        />
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gold text-sm">🔍</span>
+      </div>
+<!-- Accesos rápidos a categorías -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+        <a href="#tacos" class="px-4 py-2 rounded-full bg-jungle/80 border border-gold/30 text-xs font-medium text-gold hover:bg-gold/15 transition">
+          Tacos de Cortes
+        </a>
+        <a href="#complementos" class="px-4 py-2 rounded-full bg-jungle/80 border border-gold/30 text-xs font-medium text-gold hover:bg-gold/15 transition">
+          Complementos
+        </a>
+        <a href="#bebidas" class="px-4 py-2 rounded-full bg-jungle/80 border border-gold/30 text-xs font-medium text-gold hover:bg-gold/15 transition">
+          Aguas & Refrescos
+        </a>
+        <a href="#postres" class="px-4 py-2 rounded-full bg-jungle/80 border border-gold/30 text-xs font-medium text-gold hover:bg-gold/15 transition">
+          Postres
+        </a>
+      </div>
+      <p id="ai-status" class="mt-4 text-xs text-emerald-300/80 min-h-[1rem]"></p>
+    </div>
+  </section>
+
+  <!-- Main Menu Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 flex-1 w-full">
+
+    <section id="tacos" data-section="tacos">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-gold/25 pb-4 mb-7">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-ember font-semibold">Directo del Carbón</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-gold mt-1">Tacos de Cortes Finos</h2>
+        </div>
+        <button onclick="regenerateCategory('tacos')" class="text-xs px-3.5 py-2 rounded-full border border-gold/35 text-gold hover:bg-gold/10 transition">
+          ↻ Generar con Gemini IA
+        </button>
+      </div>
+      <div id="grid-tacos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <section id="complementos" data-section="complementos">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-gold/25 pb-4 mb-7">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-emerald-400 font-semibold">Al Centro de la Mesa</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-gold mt-1">Complementos y Salsas</h2>
+        </div>
+        <button onclick="regenerateCategory('complementos')" class="text-xs px-3.5 py-2 rounded-full border border-gold/35 text-gold hover:bg-gold/10 transition">
+          ↻ Generar con Gemini IA
+        </button>
+      </div>
+      <div id="grid-complementos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <section id="bebidas" data-section="bebidas">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-gold/25 pb-4 mb-7">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-cyan-300 font-semibold">Manantial de la Casa (500 ml)</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-gold mt-1">Aguas Frescas y Refrescos</h2>
+        </div>
+        <button onclick="regenerateCategory('bebidas')" class="text-xs px-3.5 py-2 rounded-full border border-gold/35 text-gold hover:bg-gold/10 transition">
+          ↻ Generar con Gemini IA
+        </button>
+      </div>
+      <div id="grid-bebidas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <section id="postres" data-section="postres">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-gold/25 pb-4 mb-7">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-300 font-semibold">El Cierre Perfecto</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-gold mt-1">Postres del Templo</h2>
+        </div>
+        <button onclick="regenerateCategory('postres')" class="text-xs px-3.5 py-2 rounded-full border border-gold/35 text-gold hover:bg-gold/10 transition">
+          ↻ Generar con Gemini IA
+        </button>
+      </div>
+      <div id="grid-postres" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-gold/20 bg-obsidian/95 py-8 px-4 text-center text-xs text-gray-400">
+    <p class="font-display text-gold tracking-widest text-sm mb-1">TIGRE DEL RÍO</p>
+    <p>Dark-Kitchen de Lujo · Tacos de Cortes al Carbón, Aguas Frescas y Postres del Templo.</p>
+  </footer>
+
+  <!-- Input oculto para subir foto propia a cualquier tarjeta -->
+  <input id="custom-photo-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-jungle border border-gold/60 text-amber-100 text-xs font-semibold shadow-2xl"></div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-jungle border-l border-gold/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-gold/20 flex items-center justify-between">
+      <h3 class="font-display text-xl font-bold text-gold">Tu Pedido</h3>
+      <button id="close-cart-btn" class="text-gray-300 hover:text-white text-2xl leading-none">×</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-gold/20 bg-obsidian/85 space-y-3">
+      <div class="flex justify-between text-sm text-gray-300">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00 MXN</span>
+      </div>
+      <div class="flex justify-between text-sm text-gray-300">
+        <span>Envío Dark-Kitchen</span>
+        <span id="cart-shipping">$0.00 MXN</span>
+      </div>
+      <div class="flex justify-between text-lg font-bold text-gold border-t border-gold/20 pt-2">
+        <span>Total</span>
+        <span id="cart-total">$0.00 MXN</span>
+      </div>
+      <button id="checkout-btn" class="w-full py-3.5 rounded-full fire-gradient text-obsidian font-bold text-sm uppercase tracking-wider hover:brightness-110 transition">
+        Confirmar Pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-jungle gold-border rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="text-5xl">🔥</div>
+      <h3 class="font-display text-2xl font-bold text-gold">¡Pedido Confirmado!</h3>
+      <p class="text-sm text-gray-300">Tus cortes ya están en las brasas del templo. Tu orden <span id="order-id" class="text-gold font-bold"></span> llegará muy pronto.</p>
+      <button id="close-checkout-modal" class="w-full py-3 rounded-full fire-gradient text-obsidian font-bold text-sm">Seguir Explorando</button>
+    </div>
+  </div>
+
+  <!-- AI Waiter Modal -->
+  <div id="waiter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-jungle gold-border rounded-2xl max-w-lg w-full p-6 flex flex-col gap-4 shadow-2xl max-h-[85vh] my-auto">
+      <div class="flex items-center justify-between shrink-0">
+        <h3 class="font-display text-xl font-bold text-gold">✨ Mesero IA — Tigre del Río</h3>
+        <button id="close-waiter-modal" class="text-gray-300 hover:text-white text-2xl leading-none">×</button>
+      </div>
+      <div class="overflow-y-auto space-y-4 pr-1">
+        <p class="text-xs text-gray-300">Dime qué se te antoja (picante, jugoso, presupuesto, para cuántas personas) y armaré tu combo ideal del menú.</p>
+        <textarea id="waiter-input" rows="3" placeholder="Ej: Quiero algo muy jugoso para 2 personas con bebidas frescas y postre..." class="w-full rounded-xl bg-obsidian/90 border border-gold/30 p-3 text-sm text-white focus:outline-none focus:border-gold"></textarea>
+        <button id="waiter-submit" class="w-full py-3 rounded-full fire-gradient text-obsidian font-bold text-sm">Pedir Recomendación</button>
+        <div id="waiter-response" class="hidden rounded-xl bg-obsidian/80 border border-gold/20 p-4 text-sm text-gray-200 leading-relaxed whitespace-pre-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Key Modal -->
+  <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-jungle gold-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-gold">API Key de Gemini (Opcional)</h3>
+        <button id="close-api-modal" class="text-gray-300 hover:text-white text-2xl leading-none">×</button>
+      </div>
+      <p class="text-xs text-gray-300">Todas las fotos de tacos, bebidas y postres ya están conectadas a tu carpeta <b>img/</b>. Si quieres activar el <b>Mesero IA</b>, los slogans con Gemini y generar imágenes con <b>Imagen 3</b>, pega aquí tu clave de Google AI Studio:</p>
+      <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl bg-obsidian/90 border border-gold/30 p-3 text-sm text-white focus:outline-none focus:border-gold" />
+      <button id="save-api-key" class="w-full py-3 rounded-full fire-gradient text-obsidian font-bold text-sm">Guardar Clave</button>
+    </div>
+  </div>
+
+  <script>
+    let GEMINI_API_KEY = localStorage.getItem('tigre_gemini_key') || '';
+    const SHIPPING_COST = 45;
+
+const MENU_ITEMS = [
+      // Lote 1: Tacos de Cortes Finos
+      { id: 'taco-ny', category: 'tacos', name: 'Rugido Salvaje', subtitle: 'Taco Corte New York', price: 115, desc: 'Corte New York sellado al carbón sobre tortilla artesanal, jugoso y ahumado.', prompt: 'Gourmet grilled New York steak taco on handmade corn tortilla, dark obsidian slate plate, moody luxury restaurant lighting, food photography', image: 'img/tacos-newyork.webp' },
+      { id: 'taco-ribeye', category: 'tacos', name: 'Colmillo de Fuego', subtitle: 'Taco Corte Rib Eye', price: 135, desc: 'Marmoleo intenso de Rib Eye con costra dorada y toque de sal de mar.', prompt: 'Luxury Rib Eye steak taco with charred edges and sea salt flakes, dark emerald and slate background, dramatic warm lighting, macro food photography', image: 'img/tacos-ribeye.webp' },
+      { id: 'taco-tbone', category: 'tacos', name: 'Bestia Suprema', subtitle: 'Taco Corte T-Bone', price: 145, desc: 'La combinación definitiva de lomo y filete T-Bone a la brasa viva.', prompt: 'Gourmet T-bone steak slices taco, juicy charred beef, dark luxury stone table, moody amber lighting, professional food photography', image: 'img/tacos-tbone.webp' },
+      { id: 'taco-tomahawk', category: 'tacos', name: 'Garra Imperial', subtitle: 'Taco Corte Tomahawk', price: 165, desc: 'Corte Tomahawk madurado y rebanado fino, sabor profundo al mezquite.', prompt: 'Premium Tomahawk ribeye steak taco with caramelized crust, herbs, dark moody background, high-end food photography', image: 'img/tacos-tomahawk.webp' },
+      { id: 'taco-picana', category: 'tacos', name: 'Sombra de la Selva', subtitle: 'Taco Corte Picaña', price: 125, desc: 'Picaña con su capa de grasa crujiente, asada lentamente al calor del carbón.', prompt: 'Gourmet Brazilian Picanha steak taco with crispy golden fat cap, dark volcanic plate, warm firelit restaurant ambiance, food photography', image: 'img/tacos-picaña.webp' },
+      { id: 'taco-sirloin', category: 'tacos', name: 'Suavidad del Río', subtitle: 'Taco Corte Sirloin', price: 110, desc: 'Sirloin magro y tierno con notas ahumadas, ideal para acompañar con salsas.', prompt: 'Tender grilled Sirloin steak taco on warm tortilla, dark slate surface, luxury steakhouse food photography, shallow depth of field', image: 'img/tacos-sirloin.webp' },
+      { id: 'taco-arrachera', category: 'tacos', name: 'Furia Dorada', subtitle: 'Taco Corte Arrachera', price: 105, desc: 'Arrachera marinada en cítricos y especias de la casa, asada a la perfección.', prompt: 'Juicy marinated grilled Arrachera skirt steak taco, charred lime wedge beside it, dark moody table, luxury food photography', image: 'img/tacos-arrachera.webp' },
+
+      // Lote 2: Complementos y Salsas
+      { id: 'comp-guac', category: 'complementos', name: 'Templo Verde', subtitle: 'Guacamole Artesanal', price: 85, desc: 'Aguacate Hass martajado al momento con cilantro fresco, limón y totopos negros.', prompt: 'Artisanal guacamole in a dark volcanic stone molcajete with black corn tortilla chips, fresh cilantro, moody luxury lighting, food photography', image: 'img/guacamole.webp' },
+      { id: 'comp-frijoles', category: 'complementos', name: 'Esencia de Pantano', subtitle: 'Frijoles Refritos', price: 65, desc: 'Frijoles negros refritos en manteca de la casa con queso cotija espolvoreado.', prompt: 'Creamy dark refried black beans topped with crumbled white cotija cheese in a rustic black ceramic bowl, luxury dark food photography', image: 'img/frijoles-refritos.webp' },
+      { id: 'comp-cebollitas', category: 'complementos', name: 'Perlas de Brasa', subtitle: 'Cebollitas Cambray', price: 55, desc: 'Cebollitas cambray tatemadas al carbón con limón y un toque de pimienta.', prompt: 'Charred grilled spring onions cebollitas cambray with coarse sea salt and lime on a dark slate tray, smoky luxury food photography', image: 'img/cebollitas-cambray.webp' },
+      { id: 'comp-salsa-roja', category: 'complementos', name: 'Lava del Volcán', subtitle: 'Salsa Roja Tatemada', price: 35, desc: 'Salsa roja ahumada de chile de árbol y jitomate tatemado en molcajete.', prompt: 'Rich smoky roasted red Mexican salsa roja in a small dark stone bowl, glossy texture, charred chili accents, dark moody food photography', image: 'img/salsa-roja.webp' },
+      { id: 'comp-salsa-verde', category: 'complementos', name: 'Veneno Esmeralda', subtitle: 'Salsa Verde Cruda', price: 35, desc: 'Salsa verde fresca de tomatillo, serrano y cilantro con acidez equilibrada.', prompt: 'Vibrant emerald green Mexican salsa verde in a dark matte bowl, fresh herbs, dramatic dark luxury restaurant lighting, food photography', image: 'img/salsa-verde.webp' },
+
+      // Lote 3: Aguas Frescas y Refrescos
+      { id: 'beb-jamaica', category: 'bebidas', name: 'Néctar de Rubí', subtitle: 'Agua de Jamaica (500 ml)', price: 48, desc: 'Infusión fría de flor de jamaica seleccionada, servida en medio litro.', prompt: 'Chilled glass of ruby red hibiscus agua de jamaica with ice and dried flower garnish, condensation droplets, dark jungle luxury bar background', image: 'img/agua-jamaica.webp' },
+      { id: 'beb-tamarindo', category: 'bebidas', name: 'Ámbar Silvestre', subtitle: 'Agua de Tamarindo (500 ml)', price: 48, desc: 'Pulpa natural de tamarindo con el balance exacto entre dulce y ácido.', prompt: 'Tall chilled glass of amber tamarind agua fresca with ice cubes and tamarind pod, moody dark emerald lighting, beverage photography', image: 'img/agua-tamarindo.webp' },
+      { id: 'beb-horchata', category: 'bebidas', name: 'Bruma de Canela', subtitle: 'Agua de Horchata (500 ml)', price: 48, desc: 'Horchata cremosa de arroz con canela de Ceilán y un toque de vainilla.', prompt: 'Creamy iced horchata drink dusted with cinnamon powder and a cinnamon stick, dark luxury slate surface, moody drink photography', image: 'img/agua-horchata.webp' },
+      { id: 'beb-pepsi', category: 'bebidas', name: 'Reserva Pepsi de la Selva', subtitle: 'Refresco bien frío (600 ml)', price: 42, desc: 'Refresco de cola helado en botella de 600 ml para acompañar tus cortes al carbón.', prompt: 'Ice-cold glass of dark cola soda with fizzy bubbles, lime twist, heavy condensation, dark moody bar background, commercial beverage photography', image: 'img/pepsi-600.webp' },
+      { id: 'beb-pepsi-black', category: 'bebidas', name: 'Reserva Pepsi Black', subtitle: 'Refresco sin azúcar (600 ml)', price: 42, desc: 'Pepsi Black sin azúcar bien fría en botella de 600 ml, ideal para tus cortes.', prompt: 'Chilled bottle and glass of Pepsi Black zero sugar dark cola soda with fizzy bubbles, condensation droplets, dark luxury jungle bar background, commercial beverage photography', image: 'img/pepsi-black600.webp' },
+
+      // Lote 4: Postres del Templo
+      { id: 'pos-churros', category: 'postres', name: 'Trazos de Oro', subtitle: 'Churros Artesanales', price: 78, desc: 'Churros crujientes espolvoreados con azúcar y canela, acompañados de dulce de leche.', prompt: 'Golden crispy cinnamon sugar churros stacked elegantly with dipping cup of caramel dulce de leche, dark luxury dessert photography', image: 'img/churros-artesanales.webp' },
+      { id: 'pos-flan', category: 'postres', name: 'Eclipse de Caramelo', subtitle: 'Flan Napolitano', price: 75, desc: 'Flan cremoso de vainilla bañado en caramelo ámbar tostado.', prompt: 'Silky Mexican caramel flan slice on a dark matte plate with glistening amber caramel sauce, moody luxury food photography', image: 'img/flan-napolitano.webp' },
+      { id: 'pos-arroz', category: 'postres', name: 'Nube del Santuario', subtitle: 'Arroz con Leche', price: 68, desc: 'Arroz con leche cocido a fuego lento con canela y ralladura de naranja.', prompt: 'Creamy arroz con leche rice pudding in a dark ceramic bowl garnished with cinnamon stick and orange zest, warm luxury lighting', image: 'img/arroz-leche.webp' },
+      { id: 'pos-pay', category: 'postres', name: 'Cítrico Sagrado', subtitle: 'Pay de Limón', price: 82, desc: 'Pay de limón frío sobre base crujiente de galleta dorada con ralladura fresca.', prompt: 'Elegant slice of chilled lime pie pay de limon with whipped cream and lime zest on dark obsidian plate, luxury dessert photography', image: 'img/pay-limon.webp' },
+    ];
+    let cart = JSON.parse(localStorage.getItem('tigre_cart') || '[]');
+    let customImages = JSON.parse(localStorage.getItem('tigre_custom_imgs') || '{}');
+    let uploadTargetId = null;
+
+    const formatMXN = (n) => `$${n.toFixed(2)} MXN`;
+    const hasValidKey = () => GEMINI_API_KEY && GEMINI_API_KEY.length > 10;
+
+    function showToast(message) {
+      const t = document.getElementById('toast');
+      t.textContent = message;
+      t.classList.remove('hidden');
+      t.classList.add('toast-enter');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function setStatus(msg) {
+      document.getElementById('ai-status').textContent = msg;
+    }
+
+function renderMenus(filter = '') {
+      const term = filter.trim().toLowerCase();
+      const categories = ['tacos', 'complementos', 'bebidas', 'postres'];
+
+      categories.forEach(cat => {
+        const section = document.querySelector(`[data-section="${cat}"]`);
+        const container = document.getElementById(`grid-${cat}`);
+        const items = MENU_ITEMS.filter(i =>
+          i.category === cat &&
+          (!term || i.name.toLowerCase().includes(term) || i.subtitle.toLowerCase().includes(term) || i.desc.toLowerCase().includes(term))
+        );
+
+        section.classList.toggle('hidden', items.length === 0);
+
+        container.innerHTML = items.map(item => {
+          const imgSrc = customImages[item.id] || item.image;
+          return `
+            <article class="bg-jungle/85 gold-border gold-glow rounded-2xl overflow-hidden flex flex-col transition duration-300">
+              <div class="relative h-56 w-full bg-obsidian overflow-hidden">
+                <img
+                  id="img-${item.id}"
+                  src="${imgSrc}"
+                  alt="${item.subtitle} - ${item.name}"
+                  loading="lazy"
+                  class="w-full h-full object-contain"
+                />
+                <div class="absolute top-2.5 right-2.5 flex gap-1.5">
+                  <button onclick="triggerUpload('${item.id}')" title="Subir tu propia foto" class="w-8 h-8 rounded-full bg-obsidian/80 border border-gold/40 text-amber-200 text-xs flex items-center justify-center hover:bg-gold hover:text-obsidian transition">
+                    📷
+                  </button>
+                  <button onclick="generateItemImage('${item.id}')" title="Generar nueva foto con Gemini IA" class="w-8 h-8 rounded-full bg-obsidian/80 border border-gold/40 text-gold text-xs flex items-center justify-center hover:bg-gold hover:text-obsidian transition">
+                    ↻
+                  </button>
+                </div>
+                <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-obsidian/85 text-gold font-bold text-xs border border-gold/30">
+                  ${formatMXN(item.price)}
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <span class="text-[11px] uppercase tracking-wider text-emerald-300/80 font-medium">${item.subtitle}</span>
+                <h3 class="font-display text-lg font-bold text-amber-100 mt-0.5">${item.name}</h3>
+                <p class="text-xs text-gray-300/90 mt-2 mb-4 flex-1 leading-relaxed">${item.desc}</p>
+                <button onclick="addToCart('${item.id}')" class="w-full py-2.5 rounded-xl fire-gradient text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 transition">
+                  + Agregar al Pedido
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      });
+    }
+
+    // Permitir cambiar el logo haciendo clic en él
+    const logoImg = document.getElementById('brand-logo');
+    const savedLogo = localStorage.getItem('tigre_brand_logo');
+    if (savedLogo) logoImg.src = savedLogo;
+
+    logoImg.parentElement.style.cursor = 'pointer';
+    logoImg.parentElement.title = 'Clic para cambiar el logo';
+    logoImg.parentElement.addEventListener('click', (e) => {
+      e.preventDefault();
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = (ev) => {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          logoImg.src = reader.result;
+          localStorage.setItem('tigre_brand_logo', reader.result);
+          showToast('Logo del tigre actualizado.');
+        };
+        reader.readAsDataURL(file);
+      };
+      input.click();
+    });
+
+    // Subir foto personalizada
+    function triggerUpload(id) {
+      uploadTargetId = id;
+      document.getElementById('custom-photo-input').click();
+    }
+
+    document.getElementById('custom-photo-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !uploadTargetId) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        customImages[uploadTargetId] = dataUrl;
+        localStorage.setItem('tigre_custom_imgs', JSON.stringify(customImages));
+        const img = document.getElementById(`img-${uploadTargetId}`);
+        if (img) img.src = dataUrl;
+        showToast('Foto personalizada guardada.');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    // Generación de imagen con Gemini Imagen 3 (requiere API Key)
+    async function fetchGeminiImage(prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${GEMINI_API_KEY}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instances: [{ prompt }],
+          parameters: { sampleCount: 1 }
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+      return b64 ? `data:image/png;base64,${b64}` : null;
+    }
+
+    async function generateItemImage(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      const img = document.getElementById(`img-${id}`);
+      if (!item || !img) return;
+      if (!hasValidKey()) {
+        openApiModal();
+        return;
+      }
+      setStatus(`Generando fotografía con Gemini IA para ${item.name}...`);
+      try {
+        const src = await fetchGeminiImage(item.prompt);
+        if (src) {
+          img.src = src;
+          customImages[id] = src;
+          localStorage.setItem('tigre_custom_imgs', JSON.stringify(customImages));
+          showToast(`Nueva foto IA lista para ${item.name}`);
+          setStatus('');
+        }
+      } catch (e) {
+        setStatus('No se pudo conectar con Imagen 3. Verifica tu API Key de Gemini.');
+      }
+    }
+
+    function regenerateCategory(category) {
+      if (!hasValidKey()) {
+        openApiModal();
+        return;
+      }
+      const items = MENU_ITEMS.filter(i => i.category === category);
+      items.forEach((item, i) => setTimeout(() => generateItemImage(item.id), i * 800));
+    }
+
+    // Buscador
+    document.getElementById('menu-search').addEventListener('input', (e) => renderMenus(e.target.value));
+
+    // Gemini Text Generation (Slogan & Mesero IA)
+    // Gemini Text Generation (Slogan & Mesero IA vía Netlify Function)
+   async function fetchAIText(prompt) {
+  const res = await fetch('/.netlify/functions/gemini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt })
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  return data?.text || data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+}
+
+    document.getElementById('gen-slogan-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('gen-slogan-btn');
+      const sloganEl = document.getElementById('hero-slogan');
+      btn.disabled = true;
+      btn.textContent = 'Pensando...';
+      try {
+       c
+    });
+
+    // Carrito
+    function saveCart() {
+      localStorage.setItem('tigre_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(m => m.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      showToast(`Agregado: ${item.name}`);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((acc, c) => acc + c.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+      const list = document.getElementById('cart-items');
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-center text-sm text-gray-400 py-10">Tu carrito está vacío. ¡Agrega unos cortes al carbón!</p>`;
+        document.getElementById('cart-subtotal').textContent = formatMXN(0);
+        document.getElementById('cart-shipping').textContent = formatMXN(0);
+        document.getElementById('cart-total').textContent = formatMXN(0);
+        return;
+      }
+
+      let subtotal = 0;
+      list.innerHTML = cart.map(c => {
+        const item = MENU_ITEMS.find(m => m.id === c.id);
+        if (!item) return '';
+        subtotal += item.price * c.qty;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-obsidian/70 border border-gold/20 rounded-xl p-3">
+            <div>
+              <p class="font-display text-sm font-bold text-amber-100">${item.name}</p>
+              <p class="text-[11px] text-gray-400">${item.subtitle} · ${formatMXN(item.price)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-full border border-gold/40 text-gold text-sm hover:bg-gold/10">-</button>
+              <span class="text-sm font-bold w-5 text-center">${c.qty}</span>
+              <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-full border border-gold/40 text-gold text-sm hover:bg-gold/10">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = formatMXN(subtotal);
+      document.getElementById('cart-shipping').textContent = formatMXN(SHIPPING_COST);
+      document.getElementById('cart-total').textContent = formatMXN(subtotal + SHIPPING_COST);
+    }
+
+    const openCart = () => {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    };
+    const closeCart = () => {
+      document.getElementById('cart-overlay').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    };
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      document.getElementById('order-id').textContent = '#TR-' + Math.floor(1000 + Math.random() * 9000);
+      cart = [];
+      saveCart();
+      closeCart();
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('close-checkout-modal').addEventListener('click', () => {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    // Mesero IA Modal
+    const openWaiter = () => {
+      const m = document.getElementById('waiter-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    document.getElementById('open-waiter-btn').addEventListener('click', openWaiter);
+    document.getElementById('open-waiter-hero').addEventListener('click', openWaiter);
+    document.getElementById('close-waiter-modal').addEventListener('click', () => {
+      const m = document.getElementById('waiter-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    document.getElementById('waiter-submit').addEventListener('click', async () => {
+      const query = document.getElementById('waiter-input').value.trim();
+      const out = document.getElementById('waiter-response');
+      if (!query) return;
+      out.classList.remove('hidden');
+      out.textContent = 'Consultando las brasas del templo...';
+      const menuSummary = MENU_ITEMS.map(i => `- ${i.name} (${i.subtitle}): $${i.price} MXN`).join('\n');
+      try {
+        const reply = await fetchAIText(`Eres el mesero experto de "Tigre del Río", una dark-kitchen de lujo. Recomienda un combo usando SOLO estos platillos y calcula el total aproximado en MXN. No uses la palabra sangre.\n\nMENÚ:\n${menuSummary}\n\nCLIENTE DICE: "${query}"`);
+        out.textContent = reply || 'Intenta de nuevo en unos segundos.';
+      } catch (e) {
+        out.textContent = 'Hubo un error al consultar al Mesero IA. Verifica tu API Key.';
+      }
+    });
+
+    // API Key Modal
+    function openApiModal() {
+      const m = document.getElementById('api-modal');
+      document.getElementById('api-key-input').value = hasValidKey() ? GEMINI_API_KEY : '';
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    document.getElementById('open-api-modal').addEventListener('click', openApiModal);
+    document.getElementById('close-api-modal').addEventListener('click', () => {
+      const m = document.getElementById('api-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+    document.getElementById('save-api-key').addEventListener('click', () => {
+      const key = document.getElementById('api-key-input').value.trim();
+      if (key) {
+        GEMINI_API_KEY = key;
+        localStorage.setItem('tigre_gemini_key', key);
+      }
+      const m = document.getElementById('api-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      showToast('Clave de Gemini guardada.');
+    });
+
+    // Init
+    renderMenus();
+    renderCart();
+  </script>
+</body>
+</html>
