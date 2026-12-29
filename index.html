@@ -25,7 +25,7 @@
             sans: ['Plus Jakarta Sans', 'sans-serif'],
           }
         }
-      }<!-- AI Waiter Modal -->
+      }
     }
   </script>
   <style>
@@ -507,13 +507,20 @@ function renderMenus(filter = '') {
   return data?.text || data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
 }
 
-    document.getElementById('gen-slogan-btn').addEventListener('click', async () => {
+   document.getElementById('gen-slogan-btn').addEventListener('click', async () => {
       const btn = document.getElementById('gen-slogan-btn');
       const sloganEl = document.getElementById('hero-slogan');
       btn.disabled = true;
       btn.textContent = 'Pensando...';
       try {
-       c
+        const text = await fetchAIText('Crea un slogan corto, poderoso y de lujo (máximo 5 palabras, en español) para "Tigre del Río", una dark-kitchen de tacos de cortes al carbón. Solo devuelve el slogan sin comillas.');
+        if (text) sloganEl.textContent = text.trim().toUpperCase();
+      } catch (e) {
+        showToast('Error al generar slogan. Verifica tu conexión o API.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Nuevo Slogan con IA';
+      }
     });
 
     // Carrito
